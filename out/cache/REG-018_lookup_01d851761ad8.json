@@ -1,0 +1,26 @@
+{
+  "key": "01d851761ad8fa250a786c59585d3932077c847fce76a0ea23e3d9ea486d0761",
+  "registration_id": "REG-018",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:29:10+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_12964991116624042909",
+          "args": {
+            "iban": "EG890011583091169777140060240",
+            "tax_id": "702-364-518",
+            "name": "Ghoneim Spices & Herbs"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqMBCqABAVjVB3sfIKjnUC8Rry37TQGILKzTXHrQwn2YZPBiLhWfXBab3s241h51coe1d_qD-Jxy9UoPqYOg6Vn_3qVVf-MVtLO9RmIu4WfUEMW34WSTvxDr5NehY2eGNAkJc1rTXNeXdlWG7R0MhFRSy1q5qpjfuqTjCVKnuF7My_Yt5CAOpoSYcCyCHaueD2hDkrx3PzXFXn1HMacsKNUw68DpdQ=="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

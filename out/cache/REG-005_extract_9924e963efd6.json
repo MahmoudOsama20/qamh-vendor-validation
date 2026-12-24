@@ -1,0 +1,18 @@
+{
+  "key": "9924e963efd60716eafc654e022bd7b37ff6562fa4575b118708a3fd57593cec",
+  "registration_id": "REG-005",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:26:55+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Upper Egypt Starch Company\",\n  \"trade_name\": null,\n  \"tax_id\": \"463-920-185\",\n  \"cr_number\": \"20471\",\n  \"cr_office\": \"Assiut\",\n  \"category\": \"raw_materials\",\n  \"products\": \"native corn starch, modified starch for bakery fillings (25 kg bags)\",\n  \"street_address\": \"El Hamra Industrial Zone\",\n  \"city\": \"Assiut\",\n  \"governorate\": \"Assiut\",\n  \"contact_name\": \"Nadia Kamel\",\n  \"contact_role\": \"Local Sales\",\n  \"contact_mobile\": \"01065512094\",\n  \"contact_email\": \"n.kamel@ue-starch.com\",\n  \"bank_name\": null,\n  \"iban\": null,\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3uIi3oUtSVrd_Z2MUpWimO27yI7gxPX5qcbpvOkXjc6whxitAc91lp7ApQgix07wXxB6fHWA9tdMdjQiU4urpxXFW1P5PZO1du_jL5RYRfg1tf5AgUkwo0yNQ9uhdClyq2v4X0_OpNoNvpg4qh8hIk540N9rkdIdcL_FFan5i212YTyb1hP4VAPzR1MlvhCKUE7Ijlw5C35VWMhH5k="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

@@ -1,0 +1,18 @@
+{
+  "key": "c5b7cd501a6151a003b0f1826d4156ef3008c15101e9a48dd8be5f751d3003e5",
+  "registration_id": "REG-009",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:27:36+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Hassan Brothers for Sesame & Seeds\",\n  \"trade_name\": \"Hassan Brothers\",\n  \"tax_id\": \"649201573\",\n  \"cr_number\": \"5532\",\n  \"cr_office\": \"Mansoura\",\n  \"category\": \"raw_materials\",\n  \"products\": \"hulled sesame, roasted sesame, nigella seeds, sunflower seeds\",\n  \"street_address\": \"14 El Gomhoreya St\",\n  \"city\": \"Mansoura\",\n  \"governorate\": \"Dakahlia\",\n  \"contact_name\": \"Ahmed Hassan\",\n  \"contact_role\": \"owner\",\n  \"contact_mobile\": \"01550 873 214\",\n  \"contact_email\": \"hassanbros.seeds@gmail.com\",\n  \"bank_name\": \"Suez Union Bank\",\n  \"iban\": \"EG590042274440093746900287935\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3vvt_Lnfl87T12XYd-MVjHvaOaZAuSN97U3JarFVc5irZHCG78g3TtuP9ICxwKvglYpNwmsKKtYcPIXBcB6zP-4sNHj84GaKBKCNxzJGRSycgov7doFTcM8PzCBaLECI8UEy89SUmAEisgibGkx8OEWx4rLfz0nLfnxtM1bPXcAbWN8Xly0ELFFR-Koc7PcJH1p4YUKho2SDoapepc="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

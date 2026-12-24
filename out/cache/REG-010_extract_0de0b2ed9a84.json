@@ -1,0 +1,18 @@
+{
+  "key": "0de0b2ed9a84d617d67519de7fac7cf4176cdddf28bca6e67d70e28834218a11",
+  "registration_id": "REG-010",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:27:44+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Crystal Clean Facility Services S.A.E.\",\n  \"trade_name\": null,\n  \"tax_id\": \"512-093-847\",\n  \"cr_number\": \"88412\",\n  \"cr_office\": \"Cairo\",\n  \"category\": \"other\",\n  \"products\": \"Cleaning and hygiene services for factories, pest control\",\n  \"street_address\": null,\n  \"city\": \"Nasr City\",\n  \"governorate\": \"Cairo\",\n  \"contact_name\": \"Rania Morsy\",\n  \"contact_role\": null,\n  \"contact_mobile\": \"0109 334 7781\",\n  \"contact_email\": \"rania.morsy@crystalclean-eg.com\",\n  \"bank_name\": \"Misr Heritage Bank\",\n  \"iban\": \"EG750068822207836029010114956\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3tWY6kEXxHQx4mar7X-fGJ4r4wWmRps9lM-t-pJRDMcHQ6MjjaWyLG1OBoViffriProlC3ihpQ9l6JZlD8h3TQj1MphBb3JH4gebRkv43gUG_ffIJXPOGIiU02IyjwKsWSh-52o9VKrecRzHdqvquvAM1KdsyCV7Y8hRhNCmabi7mplnTxpDRc_MdC_X4Ib6jp3xnm_IXBXGVXrXbc="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

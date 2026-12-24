@@ -1,0 +1,18 @@
+{
+  "key": "642d43f1e952a8e41dbdb27e49cc03067df7cca204265732e9a23d79154f5e21",
+  "registration_id": "REG-001",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:26:13+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"El Nour Bakery Ingredients S.A.E.\",\n  \"trade_name\": \"El Nour Ingredients\",\n  \"tax_id\": \"318-402-557\",\n  \"cr_number\": \"48213\",\n  \"cr_office\": \"10th of Ramadan\",\n  \"category\": \"raw_materials\",\n  \"products\": \"bread improvers, dry yeast and baking powder\",\n  \"street_address\": \"Industrial Zone A3, Plot 17\",\n  \"city\": \"10th of Ramadan City\",\n  \"governorate\": \"Sharqia\",\n  \"contact_name\": \"Mahmoud Fathy\",\n  \"contact_role\": \"Sales Manager\",\n  \"contact_mobile\": \"0100 482 3391\",\n  \"contact_email\": \"m.fathy@elnour-ingredients.com\",\n  \"bank_name\": \"Delta Commercial Bank\",\n  \"iban\": \"EG17 0011 0263 6731 7787 7811 4280 3\",\n  \"payment_terms\": \"60 days\",\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3tmKT6Mj9AMnCkOm8DNJD4Ka-Ptf_aoAa3OIglVSxbZwM4KE4Xx86l9u9Jgc59KLHrdtA6_Z6gQVau4OIpCFu9hcq55rP5Uaa5XOnJyvRL1VyKHXNcmhH9v39qKqqynn295qBaLBxPawbJUdSYl6o64aLf4KDQsnml98Yxbq6QL7UhghKO-BjchQRkX8443-WmRQNgesXBMJOpgWdQ="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

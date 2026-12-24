@@ -1,0 +1,26 @@
+{
+  "key": "610418b9b503cf378b37cab4c1b2b9b73dbf912e266f953cc41bf777da8eabda",
+  "registration_id": "REG-006",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:26:59+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_3877851702796705524",
+          "args": {
+            "tax_id": "381-547-290",
+            "iban": "EG800056010512445833517415481",
+            "name": "Alexandria Flexible Packaging LLC"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3vRmNH-ORwWPBAM9nRPV6XM5d8n7Z21Po_hqmlNYRlCK5PQc0bWA64ccF7WKeXAwNUx7PaCjIxbvOIc32m-3clKuG0jbFQZ_lm4raZYzk9HKCzu9tmUZXdXY96J3BVK5QPg-ES-DtarXTht-IpUSPjZXD__ZFKUzWt2ZYzxGVi0ax9q3B3PJ8FRZGaRiz8JjD2CYJepfZBZoq0UKXk="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

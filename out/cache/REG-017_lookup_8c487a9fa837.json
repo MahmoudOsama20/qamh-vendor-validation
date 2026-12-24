@@ -1,0 +1,26 @@
+{
+  "key": "8c487a9fa837b96b6007b77a155e661fa987ec280c76867cc2e48ff7fa55aee9",
+  "registration_id": "REG-017",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:28:58+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_2340621571036717472",
+          "args": {
+            "name": "Port Said Labels & Printing",
+            "iban": "EG560037572753607618777381997",
+            "tax_id": "455-710-386"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3tIhoQLbGFjbaaB_p4HG8ar_onWroZhjB-x_6E3O-PO645DT6LoZcIZpVaKZ1IlgmGeUsWVPjRca9esYtteGtdNvSyQ6LAT__zFZpsz9nb5-vEvE60MVcADSkBqQvX5PsJ9y8egZ3UN2YLsb_lqN2VOp4tN5UKCnYPqMLA-NkcR-EAnl7GvcEGZL0U-Qb1CtM7_4bGMjdhoT7oxpZI="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

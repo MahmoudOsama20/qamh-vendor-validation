@@ -1,0 +1,26 @@
+{
+  "key": "ec168fb5df2ac89b47e7a8db24083d6e3a55952f5e3b143a0118627e4ab829a9",
+  "registration_id": "REG-004",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:26:39+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_8644602422919749479",
+          "args": {
+            "name": "Delta Flour Mills Co.",
+            "iban": "EG42 0023 6226 2036 9974 1282 1722 6",
+            "tax_id": "204-118-375"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3uUFKAzM_wP4StKhuf0otCRk9m54f2hy0vEkzuM2_NhHPaWIJg9_-pQHhmbxcQA9yRP1d0NLCxoXT0YIiyBVD8DmIvA-21HC7QjEBtjh2COKZHhKbmEL0CnZcC64gEXTPKNEDx_eNsCXCznDwyaq_086HSqjxx9KXJOyShW0cLDZjEHsfL4TuzLTtRTRdnvVNd01x2ZtmlMQI0G4P0="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

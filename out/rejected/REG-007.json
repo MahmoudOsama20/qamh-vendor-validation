@@ -1,0 +1,32 @@
+{
+  "registration_id": "REG-007",
+  "source_file": "REG-007.txt",
+  "decision": "rejected",
+  "reasons": [
+    "INCONSISTENT_DATA:tax_id"
+  ],
+  "warnings": [],
+  "matches": [],
+  "supplier": {
+    "legal_name": "Fayoum Dairy Ingredients",
+    "trade_name": null,
+    "tax_id": null,
+    "cr_number": "40762",
+    "cr_office": "Fayoum",
+    "category": "raw_materials",
+    "products": "skimmed and full cream milk powder and whey powder",
+    "street_address": "Kom Oshim Industrial Zone",
+    "city": "Fayoum",
+    "governorate": "Fayoum",
+    "contact_name": "Dina Osman",
+    "contact_role": "Sales Coordinator",
+    "contact_mobile": "+201502289416",
+    "contact_email": "dina.osman@fayoumdairy.com",
+    "bank_name": "Suez Union Bank",
+    "iban": "EG050042198742296751902079162",
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v2",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:30:09+02:00"
+}

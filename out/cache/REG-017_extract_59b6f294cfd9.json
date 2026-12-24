@@ -1,0 +1,18 @@
+{
+  "key": "59b6f294cfd99a1c880284f9a33f7ad9f69e788872712b8b253d70444c26df75",
+  "registration_id": "REG-017",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:29:06+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Port Said Labels & Printing\",\n  \"trade_name\": \"PS Labels\",\n  \"tax_id\": \"455-710-386\",\n  \"cr_number\": \"17752\",\n  \"cr_office\": \"Port Said\",\n  \"category\": \"packaging\",\n  \"products\": \"Self-adhesive labels, printed paper sleeves, carton tapes\",\n  \"street_address\": \"El Gamil Industrial Area, Plot 9\",\n  \"city\": \"Port Said\",\n  \"governorate\": \"Port Said\",\n  \"contact_name\": \"Heba Soliman\",\n  \"contact_role\": \"Account Manager\",\n  \"contact_mobile\": \"01229071845\",\n  \"contact_email\": \"heba@pslabels.com\",\n  \"bank_name\": \"Alexandria Gulf Bank\",\n  \"iban\": \"EG560037572753607618777381997\",\n  \"payment_terms\": \"30 days\",\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3tpe1duxRo7SKFSF0S0QwXQyvUz2SceyTM58WTdHh-CxnfJXLJW1vWJBQpTjiH3eYsevSCLpwcqWatxXHXPlNiCf7Q3Cep65RzJh3I_isn6-3qkYMUBzGaJHTD8MVl0r_KOjewBcjmOROT8f0KHb299WXpdf2uPg55GlUBZy2tHhzeTq5CK-Ojsi28xtMTOcQEZweQaI7phW9Moah0="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

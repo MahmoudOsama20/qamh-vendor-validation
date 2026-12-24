@@ -1,0 +1,18 @@
+{
+  "key": "60d891a79083691c6a0d4a21671f503e4af02a9ddaaf2f58d2eaa37945e6d5ae",
+  "registration_id": "REG-002",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:26:19+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Sharqia Corrugated Boxes Co.\",\n  \"trade_name\": null,\n  \"tax_id\": \"295817364\",\n  \"cr_number\": \"30914\",\n  \"cr_office\": \"Zagazig\",\n  \"category\": \"packaging\",\n  \"products\": \"corrugated cartons, 3 and 5 ply, printed up to 4 colours\",\n  \"street_address\": null,\n  \"city\": \"Zagazig\",\n  \"governorate\": \"Sharqia\",\n  \"contact_name\": \"Amira Saleh\",\n  \"contact_role\": null,\n  \"contact_mobile\": \"+201224518830\",\n  \"contact_email\": \"amira.saleh@sharqiaboxes.com\",\n  \"bank_name\": \"Nile Capital Bank\",\n  \"iban\": \"EG900023505813695040102201171\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3vm6yYYMzSUFEN3L0kc-12lAIsypy54F9J4pvX-DxYDrTRZcHvQrBDKj4QzvnDTv3O1PmXDThXIj5Fd4hBY-piu1-q6cigoy2-kFVT3PT2ttuHwHiG5ktsBv4fn-x0rfssk9u9Zp5SlA3HY9NyRrxl-2Xp73evd4ZePV21nUzJxJ2gs5ERwCS6u_EQfaw5jG7QXe0_ZR9kRypCtFug="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

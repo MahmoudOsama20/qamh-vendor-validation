@@ -1,0 +1,18 @@
+{
+  "key": "8e180e6e082c80d9a2eba072625ecf6f25c41574ee88f06b5e07a8f1037ae2eb",
+  "registration_id": "REG-003",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:26:34+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Misr Sweeteners Trading LLC\",\n  \"trade_name\": null,\n  \"tax_id\": \"417 362 08\",\n  \"cr_number\": \"61842\",\n  \"cr_office\": \"Obour\",\n  \"category\": \"raw_materials\",\n  \"products\": \"white sugar, icing sugar, glucose syrup\",\n  \"street_address\": \"Obour City, First Industrial Zone, Block 12013\",\n  \"city\": \"Obour City\",\n  \"governorate\": \"Qalyubia\",\n  \"contact_name\": \"Sherif Ragab\",\n  \"contact_role\": null,\n  \"contact_mobile\": \"01112093475\",\n  \"contact_email\": \"sherif@misrsweeteners.com\",\n  \"bank_name\": \"Cairo Trade Bank\",\n  \"iban\": \"EG890037745802566906358338660\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3sXl3X-zbdfw0u79hNI-FUSW7QicysjUemcA6ZEl3266yU4Q8GRX1Cb88ojQcd5gfghy8bRT2rTwGV3UxftGOf543b2wr8_bLHN6SmylcSns_EkmOLACKVrD7VsTfWMtgDeTKRUvlecAWc4Ndltlp_mhu2w0tVs36o0z4qDMuFg05x5ltaa7-SFjzpyVB9MpKPznqu_12sXxFnw1kA="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

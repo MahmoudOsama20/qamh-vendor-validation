@@ -1,0 +1,26 @@
+{
+  "key": "6c6f86d92b90a6052f9a76e7a002476b5319b1ad3413fd9a820db478d58873b1",
+  "registration_id": "REG-010",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:27:39+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_13846603112399892338",
+          "args": {
+            "tax_id": "512-093-847",
+            "name": "Crystal Clean Facility Services S.A.E.",
+            "iban": "EG750068822207836029010114956"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3s2QSBK-nncJ7agwUHr801bWR4UaCp3uK3BFzOsEz0hCSsY_VrUxbk7bpGRCwtuSdKxBqVmEI4Rm_LKVW5T6iiBg6v9ac8-ovEf9FFK8KZh4CV2nIrT3XHLcxiDrI8uAiw8CU8HEBhuZ7jhKT_QLSwe34w0TGV-_KoeO3AQj8CnYYiEcxvVmHtgfEb1dFd0faW5tOAiCbNNsnEbP1M="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

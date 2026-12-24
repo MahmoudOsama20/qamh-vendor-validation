@@ -1,0 +1,26 @@
+{
+  "key": "cdb83bacb4a84a055b0a4998ea798733d7da45fad8eacd267f3f266b1235466d",
+  "registration_id": "REG-014",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:28:25+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_14863780485269115335",
+          "args": {
+            "iban": "EG170011026367317787781142803",
+            "tax_id": "318402557",
+            "name": "El-Nour Bakery Ingredients"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3sUoccOlg-uLkO1jPTfVJ0SIIK4f27I3z5s94jZD59CIkIdDZzPerC3OqbAaGZIH4eu-bvg30rhiTms9MmjKa7HMXGl0y9vH1IOIdjJvMdw3FCuET8wBgLeMNjIgh07mw4Bxqw62YTS9euVoICHX5PNiEV073lmWsKZLgcc64G8ZPjJZNTw551YE5SruizwZAbKLyDiEbDabF38CHY="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

@@ -1,0 +1,32 @@
+{
+  "registration_id": "REG-003",
+  "source_file": "REG-003.txt",
+  "decision": "rejected",
+  "reasons": [
+    "TAX_ID_INVALID"
+  ],
+  "warnings": [],
+  "matches": [],
+  "supplier": {
+    "legal_name": "Misr Sweeteners Trading LLC",
+    "trade_name": null,
+    "tax_id": "41736208",
+    "cr_number": "61842",
+    "cr_office": "Obour",
+    "category": "raw_materials",
+    "products": "white sugar, icing sugar, glucose syrup",
+    "street_address": "Obour City, First Industrial Zone, Block 12013",
+    "city": "Obour City",
+    "governorate": "Qalyubia",
+    "contact_name": "Sherif Ragab",
+    "contact_role": null,
+    "contact_mobile": "+201112093475",
+    "contact_email": "sherif@misrsweeteners.com",
+    "bank_name": "Cairo Trade Bank",
+    "iban": "EG890037745802566906358338660",
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v2",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:30:09+02:00"
+}

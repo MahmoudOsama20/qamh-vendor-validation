@@ -1,0 +1,18 @@
+{
+  "key": "5f45a939cb502e75901cfd1f81e69eb2ad22a896434c122937e9c1ccee7d88e5",
+  "registration_id": "REG-016",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:28:54+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Sinai Salt Company\",\n  \"trade_name\": null,\n  \"tax_id\": \"126 559 030\",\n  \"cr_number\": \"8841\",\n  \"cr_office\": \"Suez\",\n  \"category\": \"raw_materials\",\n  \"products\": \"refined iodized salt, food-grade salt for bakeries (25 kg and 50 kg bags)\",\n  \"street_address\": \"Ataka Industrial Zone\",\n  \"city\": \"Suez\",\n  \"governorate\": \"Suez\",\n  \"contact_name\": \"Mostafa Ibrahim\",\n  \"contact_role\": \"Commercial Manager\",\n  \"contact_mobile\": \"01271506638\",\n  \"contact_email\": \"m.ibrahim@sinaisalt.com\",\n  \"bank_name\": \"Suez Union Bank\",\n  \"iban\": \"EG140042550713222434067110638\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3s5U0ee8jsJebw4d7N1ynrDNOzbZnx45V2yNolLhuexI-0I42tVrpdqw094gAMq0cABBpvJ9ry0eHJElwFAjOGuV-RRadY63Wz7iVI-f9ZgeY8BCZM7twaXorKDJ0lGSIMJYG3lzLfGIIAcwiln-_CMS_DxqigD24vammJ9MDXZL1vSJh45FN2YFe8OVGELnC6WF6V1zCU6Pcrzs0U="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

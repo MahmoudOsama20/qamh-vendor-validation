@@ -1,0 +1,26 @@
+{
+  "key": "d8813087070e5b01be6878a93dc52a4e2af13735ace5ef3586f8d883673c5410",
+  "registration_id": "REG-019",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v2",
+  "saved_at": "2026-12-24T19:29:20+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_10034658585366706524",
+          "args": {
+            "tax_id": "391 846 270",
+            "iban": "EG97 0056 9004 7036 5755 9592 4695 4",
+            "name": "Nahr El Kheir Semolina Mills S.A.E."
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3sX2sGMY6_HyfhlYKhPfh7ougODv2JZRyoftMvKToeTmIS10jQYE_asuzS_0cxbPBWRIp95V0gFvul3T0c1TY5XZGtyZ5VRsbIrWJn4NZ5oWPFAAXWnPf0RaiEX2Wq0r9nLlmMVfyezWNeFDYa4GBD8K_iZmNJfBpwynprl2-CIf12ZrM8GAWLLWihwnGnG2BxJGmb7QKRo94mQ8Gg="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}
