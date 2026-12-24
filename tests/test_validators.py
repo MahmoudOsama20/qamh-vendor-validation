@@ -10,11 +10,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from lookup_tool import DECLARATION, lookup_vendor, names_match, vendors
 from schema import FIELDS, Conflict, Extraction
 from validators import (
     check_conflicts,
     check_fields,
     clean,
+    clean_name,
     empty_to_none,
     failed_text_check,
     fill_city_and_governorate,
@@ -380,6 +382,58 @@ def test_an_employee_address_is_no_conflict():
     values, real = conflicts(registration("REG-015.txt"), [("contact_email", options)])
     assert real == {}
     assert values["contact_email"] == options[0]
+
+
+# ---------------------------------------------------------------- vendor lookup
+
+
+def found(tax_id=None, iban=None, name=None):
+    return {m["vendor_id"]: m["matched_on"] for m in lookup_vendor(tax_id, iban, name)}
+
+
+def test_lookup_returns_every_vendor_with_the_tax_id():
+    # The supplier that was entered twice: once inactive, once active.
+    for written in ("180674124", "180-674-124", "180 674 124", "١٨٠٦٧٤١٢٤"):
+        matches = lookup_vendor(written, None, None)
+        assert [(m["vendor_id"], m["status"]) for m in matches] == [
+            ("V-10133", "inactive"),
+            ("V-10290", "active"),
+        ]
+
+
+def test_lookup_finds_an_iban_with_and_without_spaces():
+    spaced = "EG61 0037 2592 8464 1043 1257 8923 6"  # from REG-012
+    assert found(iban=spaced) == {"V-10142": ["iban"]}
+    assert found(iban=spaced.replace(" ", "").lower()) == {"V-10142": ["iban"]}
+
+
+def test_lookup_finds_a_similar_name():
+    assert found(name="Al Amal Plastics Industries") == {"V-10203": ["name"]}  # REG-013
+
+
+def test_one_vendor_can_match_on_everything():
+    vendor = vendors()[0]
+    match = found(vendor["tax_id"], vendor["iban"], vendor["legal_name"])
+    assert match[vendor["vendor_id"]] == ["tax_id", "iban", "name"]
+
+
+def test_nothing_matches_nothing():
+    assert lookup_vendor(None, None, None) == []
+    assert lookup_vendor("", " ", "Trading Co.") == []  # no word is left of this name
+
+
+def test_sae_is_removed_before_the_punctuation():
+    assert clean_name("Al-Amal Plastic Industries S.A.E.") == "amal plastic industries"
+    assert clean_name("Hassan Brothers for Sesame & Seeds") == "hassan brothers sesame seeds"
+    # With "s a e" left in the vendor's name, REG-013 would lose its warning.
+    assert names_match("amal plastics industries", "amal plastic industries")
+    assert not names_match("amal plastics industries", "amal plastic industries s a e")
+
+
+def test_the_declaration_fits_the_function():
+    code = lookup_vendor.__code__
+    assert tuple(DECLARATION.parameters.properties) == code.co_varnames[: code.co_argcount]
+    assert DECLARATION.name == lookup_vendor.__name__
 
 
 if __name__ == "__main__":
