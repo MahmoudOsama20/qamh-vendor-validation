@@ -1,0 +1,18 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "api_version": "v1",
+  "thinking_level": "minimal",
+  "prompt_version": "extract_v2",
+  "timeout_ms": 60000,
+  "requests_per_minute": 12,
+  "max_requests_per_registration": 3,
+  "max_attempts": 4,
+  "backoff_seconds": [2, 4, 8],
+  "rate_limit_wait_seconds": 60,
+  "daily_limit_delay_seconds": 120,
+  "input_usd_per_million_tokens": 0.30,
+  "output_usd_per_million_tokens": 2.50,
+  "prices_read_on": "2026-12-24",
+  "usd_to_egp": 50.00,
+  "registrations_per_month": 40
+}

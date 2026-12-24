@@ -1,0 +1,31 @@
+{
+  "form": "Qamh Supplier Portal v2",
+  "submission_id": "SP2-000419",
+  "submitted_at": "2026-11-05T10:22:18+02:00",
+  "legal_name": "Al Amal Plastics Industries",
+  "trade_name": "",
+  "tax_registration_no": "571839246",
+  "commercial_register": {
+    "number": "64220",
+    "office": "Obour"
+  },
+  "supply_category": "Packaging",
+  "products": "PET and PP trays for cakes and pastries, clear lids",
+  "address": {
+    "street": "Obour City, Industrial Zone, Block 13004",
+    "city": "Obour City",
+    "governorate": "Qalyubia"
+  },
+  "contact": {
+    "name": "Mona Darwish",
+    "role": "Sales Executive",
+    "mobile": "01019284473",
+    "email": "mona.darwish@alamalplastics.com"
+  },
+  "bank": {
+    "bank_name": "Delta Commercial Bank",
+    "iban": "EG97 0011 0183 1985 9337 0809 8653 2"
+  },
+  "payment_terms": "60 days",
+  "comments": "We are a new company founded in 2024. We are not related to any other company with a similar name."
+}

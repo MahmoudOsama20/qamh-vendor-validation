@@ -1,0 +1,31 @@
+{
+  "form": "Qamh Supplier Portal v2",
+  "submission_id": "SP2-000427",
+  "submitted_at": "2026-11-08T09:40:51+02:00",
+  "legal_name": "Port Said Labels & Printing",
+  "trade_name": "PS Labels",
+  "tax_registration_no": "455-710-386",
+  "commercial_register": {
+    "number": "17752",
+    "office": "Port Said"
+  },
+  "supply_category": "Packaging",
+  "products": "Self-adhesive labels, printed paper sleeves, carton tapes",
+  "address": {
+    "street": "El Gamil Industrial Area, Plot 9",
+    "city": "Port Said",
+    "governorate": "Port Said"
+  },
+  "contact": {
+    "name": "Heba Soliman",
+    "role": "Account Manager",
+    "mobile": "01229071845",
+    "email": "heba@pslabels.com"
+  },
+  "bank": {
+    "bank_name": "Alexandria Gulf Bank",
+    "iban": "EG560037572753607618777381997"
+  },
+  "payment_terms": "30 days",
+  "comments": "Samples can be sent within 3 days."
+}

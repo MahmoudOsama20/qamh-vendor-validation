@@ -1,0 +1,9 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+.venv/
+
+# Old logs, renamed by a --fresh run
+logs/llm_calls_*.jsonl
