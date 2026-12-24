@@ -272,16 +272,20 @@ def test_a_rejected_key_stops_the_run_after_one_request(tmp_path):
         assert log(tmp_path)[-1]["status"] == "key_rejected"
 
 
-def test_a_missing_key_sends_nothing(tmp_path):
-    client, server, clock = start(tmp_path)
-    os.environ["GEMINI_API_KEY"] = ""
-    try:
-        client.extract("REG-000", TEXT)
-        raise AssertionError("the run should have stopped")
-    except StopRun as stop:
-        assert "GEMINI_API_KEY is empty" in str(stop)
-    finally:
-        os.environ["GEMINI_API_KEY"] = "test-key"
+def test_a_missing_or_damaged_key_sends_nothing(tmp_path):
+    # \u200f is an invisible mark that comes along when you copy beside Arabic text.
+    problems = {"": "is empty", "test\u200f-key": "no key can have", "“test-key”": "no key can have"}
+    for key, message in problems.items():
+        client, server, clock = start(tmp_path)
+        os.environ["GEMINI_API_KEY"] = key
+        try:
+            client.extract("REG-000", TEXT)
+            raise AssertionError("the run should have stopped")
+        except StopRun as stop:
+            assert message in str(stop)
+        finally:
+            os.environ["GEMINI_API_KEY"] = "test-key"
+        assert server.requests == []
 
 
 def test_the_key_is_never_in_an_error_message(tmp_path):

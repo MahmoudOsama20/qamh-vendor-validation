@@ -35,6 +35,10 @@ FEEDBACK = (
 )
 
 KEY_MISSING = "GEMINI_API_KEY is empty. Copy .env.example to .env and put your key in it."
+KEY_DAMAGED = (
+    "GEMINI_API_KEY has a character that no key can have, such as a curly quote or an "
+    "invisible mark. Copy the key into .env again."
+)
 KEY_REJECTED = (
     "Gemini rejected the API key (HTTP {code}). Check GEMINI_API_KEY in .env. "
     "A new key can need about a minute before it works."
@@ -243,6 +247,8 @@ class GeminiClient:
             key = os.environ.get("GEMINI_API_KEY", "").strip()
             if not key:
                 raise StopRun(KEY_MISSING)
+            if not key.isascii():
+                raise StopRun(KEY_DAMAGED)
             self.gemini = genai.Client(
                 api_key=key,
                 enterprise=False,  # never Vertex AI, even if the environment asks for it
