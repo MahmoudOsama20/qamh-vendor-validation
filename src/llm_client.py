@@ -322,7 +322,7 @@ class GeminiClient:
                 mode="json", exclude_none=True, exclude={"response_schema"}
             ),
             "schema": Extraction.model_json_schema() if config.response_schema else None,
-            "contents": [part.model_dump(mode="json", exclude_none=True) for part in contents],
+            "contents": [turn.model_dump(mode="json", exclude_none=True) for turn in contents],
         }
         return hashlib.sha256(json.dumps(sent, sort_keys=True).encode()).hexdigest()
 
@@ -352,7 +352,9 @@ class GeminiClient:
             "content": content.model_dump(mode="json", exclude_none=True),
             "failed_answers": job.failed_answers,
         }
-        write_json(self._cache_file(job, step, key), entry)
+        self.cache.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(entry, ensure_ascii=False, indent=2) + "\n"
+        self._cache_file(job, step, key).write_text(text, encoding="utf-8", newline="\n")
 
     def _write_log(
         self,
@@ -488,15 +490,6 @@ def describe(error: errors.APIError) -> str:
     return (message.replace(key, "[key]") if key else message)[:300]
 
 
-# ---------------------------------------------------------------- small helpers
-
-
 def now() -> str:
     """Local time with its offset, such as 2026-12-24T15:04:05+02:00."""
     return datetime.now().astimezone().isoformat(timespec="seconds")
-
-
-def write_json(path: Path, data: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-    path.write_text(text, encoding="utf-8", newline="\n")

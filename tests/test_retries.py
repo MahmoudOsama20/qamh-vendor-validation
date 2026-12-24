@@ -4,6 +4,9 @@ The real SDK talks to a fake server here, so its real error classes are tested a
 Run with: python tests/test_retries.py
 """
 
+import contextlib
+import csv
+import io
 import json
 import os
 import sys
@@ -15,6 +18,7 @@ import httpx2
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+import main as service
 from llm_client import GeminiClient, Job, RegistrationFailed, StopRun, Usage, user_turn
 from schema import FIELDS
 
@@ -36,6 +40,11 @@ DETAILS = {
     "contact_mobile": "0100 123 4567",
     "contact_email": "sara@example.com",
     "iban": "EG81 0011 5306 2601 8159 0830 1661 3",
+    "cr_office": "Cairo",
+    "category": "raw_materials",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "bank_name": "Delta Commercial Bank",
     "conflicts": [],
     "suspicious_instructions": [],
 }
@@ -61,7 +70,7 @@ class FakeServer:
         self.answers, self.requests = list(answers), []
 
     def __call__(self, request):
-        self.requests.append(json.loads(request.content))
+        self.requests.append(json.loads(request.content or b"null"))
         answer = self.answers.pop(0)  # an IndexError here means: one request too many
         if isinstance(answer, Exception):
             raise answer
@@ -101,8 +110,8 @@ def error(code, reason=None, quota_id=None, delay=None):
     items = [{"reason": reason}] if reason else []
     items += [{"violations": [{"quotaId": quota_id}]}] if quota_id else []
     items += [{"retryDelay": delay}] if delay else []
-    body = {"code": code, "message": "About key test-key", "status": "SOME_STATUS", "details": items}
-    return httpx2.Response(code, json={"error": body})
+    body = {"code": code, "status": "SOME_STATUS", "message": "About key test-key"}
+    return httpx2.Response(code, json={"error": {**body, "details": items}})
 
 
 def start(folder, *answers, requests_per_minute=float("inf")):
@@ -167,7 +176,8 @@ def test_a_400_is_never_sent_again(tmp_path):
 
 
 def test_never_more_than_three_requests(tmp_path):
-    client, server, clock = start(tmp_path, lookup(), error(500), httpx2.ConnectError("no"), details())
+    no_connection = httpx2.ConnectError("no")
+    client, server, clock = start(tmp_path, lookup(), error(500), no_connection, details())
     failure = failure_of(client)
     assert (failure.error, failure.job.requests, len(server.requests)) == ("API_ERROR", 3, 3)
     assert [line["status"] for line in log(tmp_path)] == ["ok", "http_500", "connection_error"]
@@ -365,6 +375,129 @@ def test_three_token_counts_and_the_log_adds_thinking_to_output(tmp_path):
     assert (line["input_tokens"], line["output_tokens"]) == (600, 130)
     # 600 * 0.30 / 1,000,000 + 130 * 2.50 / 1,000,000, and 50 EGP for 1 USD
     assert (line["cost_usd"], line["cost_egp"]) == (0.000505, 0.02525)
+
+
+# ---------------------------------------------------------------- a whole run of main.py
+
+
+def run(folder, *answers, options=()):
+    """main.py with its own registrations, results and log inside a temporary folder."""
+    service.REGISTRATIONS, service.OUT = folder / "registrations", folder / "out"
+    service.LOG = folder / "logs" / "llm_calls.jsonl"
+    server, clock = FakeServer(*answers), FakeClock()
+    with contextlib.redirect_stdout(io.StringIO()) as printed:
+        code = service.main(
+            ["--prompt", "extract_v1", *options],
+            transport=httpx2.MockTransport(server),
+            clock=clock,
+            sleep=clock.sleep,
+        )
+    return code, printed.getvalue(), server
+
+
+def register(folder, *registration_ids):
+    (folder / "registrations").mkdir(exist_ok=True)
+    for registration_id in registration_ids:
+        path = folder / "registrations" / f"{registration_id}.txt"
+        path.write_text(f"{TEXT}Our reference: {registration_id}", encoding="utf-8")
+
+
+def results(folder):
+    folders = ("approved", "rejected", "errors")
+    return [f"{name}/{path.stem}" for name in folders for path in (folder / "out" / name).glob("*")]
+
+
+def snapshot(folder):
+    return {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+
+
+def test_a_failed_registration_goes_to_errors_and_the_next_run_finishes_it(tmp_path):
+    register(tmp_path, "REG-001", "REG-002")
+    answers = [error(503), error(503), lookup(), lookup(), details(tax_id=None)]
+    code, printed, server = run(tmp_path, *answers)
+    assert code == 1 and "INCOMPLETE: REG-001" in printed
+    assert results(tmp_path) == ["rejected/REG-002", "errors/REG-001"]  # the run went on
+    record = json.loads((tmp_path / "out/errors/REG-001.json").read_text(encoding="utf-8"))
+    assert (record["error"], record["requests"]) == ("REQUEST_CAP", 3)
+
+    code, printed, server = run(tmp_path, details())
+    assert code == 0 and len(server.requests) == 1
+    assert results(tmp_path) == ["approved/REG-001", "rejected/REG-002"]
+
+
+def test_duplicate_in_the_batch_is_found_again_from_the_cache(tmp_path):
+    register(tmp_path, "REG-001", "REG-002")
+    run(tmp_path, lookup(), details(), lookup(), details())
+    code, printed, server = run(tmp_path)
+    assert (code, server.requests) == (0, [])
+    record = json.loads((tmp_path / "out/rejected/REG-002.json").read_text(encoding="utf-8"))
+    assert record["reasons"] == ["DUPLICATE_IN_BATCH"]
+    assert record["matches"] == [{"rule": "R10", "registration_id": "REG-001"}]
+
+
+def test_other_line_endings_are_the_same_registration(tmp_path):
+    register(tmp_path, "REG-001")
+    run(tmp_path, lookup(), details())
+    path = tmp_path / "registrations" / "REG-001.txt"
+    path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    code, printed, server = run(tmp_path)
+    assert (code, server.requests) == (0, [])
+    path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
+    code, printed, server = run(tmp_path)
+    assert (code, server.requests) == (0, [])
+
+
+def test_a_rejected_key_changes_no_result(tmp_path):
+    register(tmp_path, "REG-001")
+    run(tmp_path, lookup(), details())
+    before = snapshot(tmp_path / "out")
+
+    register(tmp_path, "REG-002")
+    code, printed, server = run(tmp_path, error(401))
+    assert code == 1 and "Stopped: Gemini rejected the API key" in printed
+    assert len(server.requests) == 1 and snapshot(tmp_path / "out") == before
+
+
+def test_fresh_with_a_bad_key_deletes_and_renames_nothing(tmp_path):
+    register(tmp_path, "REG-001")
+    run(tmp_path, lookup(), details())
+    before = snapshot(tmp_path)
+    for problem in (error(400, reason="API_KEY_INVALID"), error(503), httpx2.ConnectError("no")):
+        code, printed, server = run(tmp_path, problem, options=["--fresh"])
+        assert code == 1 and "Stopped: " in printed
+        assert snapshot(tmp_path) == before
+
+
+def test_fresh_asks_everything_again_and_keeps_the_old_log(tmp_path):
+    register(tmp_path, "REG-001")
+    run(tmp_path, lookup(), details())
+    old_log = service.LOG.read_bytes()
+    key_works = httpx2.Response(200, json={"name": "models/some-model"})
+    code, printed, server = run(tmp_path, key_works, lookup(), details(), options=["--fresh"])
+    assert code == 0 and len(server.requests) == 3
+    assert len(service.read_log(service.LOG)) == 2  # checking the key generates nothing
+    assert [path.read_bytes() for path in service.LOG.parent.glob("llm_calls_*")] == [old_log]
+
+
+def test_summary_and_printed_totals_match_the_log(tmp_path):
+    register(tmp_path, "REG-001", "REG-002")
+    run(tmp_path, error(500), lookup(), details(), lookup(), details())
+    code, printed, server = run(tmp_path)
+    total = service.add_up(service.read_log(service.LOG))
+    assert (total["requests"], total["input_tokens"], total["output_tokens"]) == (5, 2400, 520)
+    assert "This run: 0 requests, 0 input tokens, 0 output tokens, 0.000000 USD" in printed
+    assert "Since the last --fresh: 5 requests, 2400 input tokens, 520 output tokens, " in printed
+    assert "0.002020 USD, 0.1010 EGP" in printed
+    assert "Estimate for 40 registrations a month: 0.0404 USD, 2.02 EGP" in printed
+
+    with (tmp_path / "out/run_summary.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert ",".join(rows[0]) == (
+        "registration_id,source_file,decision,reasons,warnings,matches,"
+        "requests,input_tokens,output_tokens,est_cost_usd,est_cost_egp"
+    )
+    assert [row["requests"] for row in rows] == ["3", "2"]
+    assert (rows[1]["reasons"], rows[1]["matches"]) == ("DUPLICATE_IN_BATCH", "R10:REG-001")
 
 
 if __name__ == "__main__":
