@@ -44,6 +44,20 @@ FREE_EMAIL_DOMAINS = ("gmail.com", "yahoo.com", "hotmail.com", "outlook.com")
 
 EMPLOYEE_DOMAIN = "@qamhfoods.com.eg"
 
+# Section 3.4: words that say nothing about which company it is.
+NAME_NOISE = ("sae", "llc", "co", "company", "trading", "for", "el", "al", "and")
+
+# The model must copy these values, so they have to be in the registration.
+COPIED_FIELDS = (
+    "legal_name",
+    "tax_id",
+    "cr_number",
+    "contact_name",
+    "contact_mobile",
+    "contact_email",
+    "iban",
+)
+
 # The 27 governorates. The first 16 are also the name of a city, the other 11 are not.
 CITY_GOVERNORATES = (
     "Cairo", "Giza", "Alexandria", "Damietta", "Port Said", "Ismailia", "Suez", "Fayoum",
@@ -55,6 +69,9 @@ OTHER_GOVERNORATES = (
 )
 
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+LATIN_LETTER = re.compile(r"[A-Za-z]")
+ARABIC_LETTER = re.compile(r"[\u0620-\u064A]")  # letters only: ٠-٩ are U+0660 to U+0669
 
 # Also the longer dashes that mail programs like to put in place of "-".
 SPACES_AND_DASHES = re.compile(r"[\s\-\u2010-\u2015\u2212]")
@@ -134,6 +151,16 @@ def clean_iban(value: str) -> str:
     return re.sub(r"\s", "", without_label).upper()
 
 
+def clean_name(name: str) -> str:
+    """A company name for comparing (section 3.4).
+
+    S.A.E. goes first. Changing its dots to spaces would leave the words s, a and e.
+    """
+    name = re.sub(r"\bs\.a\.e\b\.?", " ", name.lower())
+    words = re.sub(r"[\W_]+", " ", name).split()
+    return " ".join(word for word in words if word not in NAME_NOISE)
+
+
 CLEANERS = {
     "tax_id": clean_tax_id,
     "cr_number": clean_cr_number,
@@ -170,6 +197,88 @@ def fill_city_and_governorate(record: dict, in_conflict=()) -> dict:
         if place in CITY_GOVERNORATES:
             record["city"] = record["governorate"] = place
     return record
+
+
+# ---------------------------------------------------------------- is the value in the text?
+
+
+def whole_number_in_text(number: str, text: str) -> bool:
+    """The number stands on one line, with no digit before it and no digit or letter after it.
+
+    So a 10-digit tax ID that the model cut to 9 digits is not in the text. And in
+    "39021, 6th of October" the number is 39021, not 390216.
+    """
+    characters = [re.escape(character) for character in number.lower()]
+    pattern = r"(?<!\d)" + r"[^\w\n]*".join(characters) + r"(?!\w)"
+    return bool(number) and re.search(pattern, western_digits(text).lower()) is not None
+
+
+def in_text(field: str, value: str, text: str) -> bool:
+    if field in ("tax_id", "cr_number"):
+        return whole_number_in_text(clean(field, value) or "", text)
+    forms = [light(value)]
+    if field == "contact_mobile":  # +20 100... and 0100... are the same number
+        forms.append(light(clean_mobile(value)))
+    return any(form and form in light(text) for form in forms)
+
+
+def failed_text_check(values: dict, text: str) -> list[str]:
+    """The copied fields whose value is not in the registration: cut, completed or invented."""
+    return [f for f in COPIED_FIELDS if values[f] is not None and not in_text(f, values[f], text)]
+
+
+# ---------------------------------------------------------------- is a conflict real?
+
+
+def only_arabic(value: str) -> bool:
+    return bool(ARABIC_LETTER.search(value)) and not LATIN_LETTER.search(value)
+
+
+def same_value(field: str, a: str, b: str) -> bool:
+    """Two ways to write one value, such as +20 100... and 0100..."""
+    if light(a) == light(b):
+        return True
+    if field == "legal_name":
+        return clean_name(a) == clean_name(b)
+    return clean(field, a) == clean(field, b)
+
+
+def check_conflicts(values: dict, reported: list, text: str) -> tuple[dict, dict]:
+    """Keep a conflict only if two different values for one field are both in the text.
+
+    Returns the values, with None for a field in conflict, and the real conflicts as
+    {field: [its values]}. A false conflict would reject a good supplier.
+    """
+    written: dict[str, list[str]] = {}
+    for conflict in reported:
+        written.setdefault(conflict.field, []).extend(conflict.values)
+
+    values, conflicts = dict(values), {}
+    for field, options in written.items():
+        options = [
+            option
+            for option in options
+            if empty_to_none(option)
+            and in_text(field, option, text)
+            and not option.strip().lower().endswith(EMPLOYEE_DOMAIN)
+        ]
+        # An Arabic and an English version are one value, and the rules file prefers English.
+        if any(LATIN_LETTER.search(option) for option in options):
+            options = [option for option in options if not only_arabic(option)]
+
+        different: list[str] = []
+        for option in options:
+            if not any(same_value(field, option, other) for other in different):
+                different.append(option)
+
+        if len(different) > 1:
+            conflicts[field] = different
+            values[field] = None
+        elif different:
+            now, only = values[field], different[0]
+            if now is None or (only_arabic(now) and LATIN_LETTER.search(only)):
+                values[field] = only
+    return values, conflicts
 
 
 # ---------------------------------------------------------------- rules R1 to R7

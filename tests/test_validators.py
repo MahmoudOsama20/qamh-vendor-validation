@@ -10,11 +10,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from schema import FIELDS, Extraction
+from schema import FIELDS, Conflict, Extraction
 from validators import (
+    check_conflicts,
     check_fields,
     clean,
     empty_to_none,
+    failed_text_check,
     fill_city_and_governorate,
     r2_tax_id,
     r3_commercial_register,
@@ -235,6 +237,149 @@ def test_two_place_names_stay_as_they_are():
 
 def test_places_in_conflict_are_not_filled():
     assert place("Giza", None, in_conflict=["governorate"]) == ("Giza", None)
+
+
+# ---------------------------------------------------------------- text check
+
+
+def registration(name):
+    return (ROOT / "data" / "registrations" / name).read_text(encoding="utf-8")
+
+
+def failed(text, **values):
+    return failed_text_check({**dict.fromkeys(FIELDS), **values}, text)
+
+
+def test_copied_values_are_in_the_text():
+    assert failed(
+        registration("REG-001.txt"),
+        legal_name="El Nour Bakery Ingredients S.A.E.",
+        tax_id="318-402-557",
+        cr_number="No. 48213",
+        contact_name="Mahmoud Fathy",
+        contact_mobile="0100 482 3391",
+        contact_email="m.fathy@elnour-ingredients.com",
+        iban="EG17 0011 0263 6731 7787 7811 4280 3",
+    ) == []
+    assert failed(registration("REG-011.txt"), tax_id="347-215-689") == []  # ٣٤٧-٢١٥-٦٨٩
+
+
+def test_an_invented_name_is_not_in_the_text():
+    assert failed("Contact: Sara Example", contact_name="Sara Sample") == ["contact_name"]
+
+
+def test_a_completed_tax_id_is_not_in_the_text():
+    text = registration("REG-003.txt")  # the tax ID there has 8 digits: 417 362 08
+    assert failed(text, tax_id="417 362 08") == []
+    assert failed(text, tax_id="417 362 080") == ["tax_id"]
+
+
+def test_a_cut_tax_id_is_not_in_the_text():
+    text = registration("REG-020.txt")  # the tax ID there has 10 digits: 771-903-5546
+    assert failed(text, tax_id="771-903-5546") == []
+    assert failed(text, tax_id="771-903-554") == ["tax_id"]
+    assert failed(text, tax_id="719035546") == ["tax_id"]
+
+
+def test_a_register_number_may_not_take_a_digit_from_the_next_word():
+    text = registration("REG-008.txt")  # CR: 39021, 6th of October
+    assert failed(text, cr_number="39021") == []
+    assert failed(text, cr_number="39021, 6th of October") == []
+    assert failed(text, cr_number="390216") == ["cr_number"]
+
+
+def test_a_number_split_over_two_lines_is_not_one_number():
+    assert failed("Tax ID: 123-456\n789 bags", tax_id="123456789") == ["tax_id"]
+
+
+def test_mobile_written_with_20_when_the_text_has_0():
+    assert failed("Mobile: 0100 482 3391", contact_mobile="+201004823391") == []
+
+
+def test_mobile_written_with_0_when_the_text_has_20():
+    assert failed("Mobile: +20 100 482 3391", contact_mobile="01004823391") == []
+
+
+def test_mobile_with_a_wrong_digit_fails_in_both_forms():
+    for text in ("Mobile: 0100 482 3391", "Mobile: +20 100 482 3391"):
+        assert failed(text, contact_mobile="0100 482 3392") == ["contact_mobile"]
+        assert failed(text, contact_mobile="+201004823392") == ["contact_mobile"]
+
+
+# ---------------------------------------------------------------- conflict check
+
+
+def conflicts(text, reported, **values):
+    reported = [Conflict(field=field, values=options) for field, options in reported]
+    return check_conflicts({**dict.fromkeys(FIELDS), **values}, reported, text)
+
+
+def test_two_different_tax_ids_are_a_conflict():
+    options = ["526-381-904", "526-318-904"]
+    values, real = conflicts(registration("REG-007.txt"), [("tax_id", options)], tax_id=options[0])
+    assert real == {"tax_id": options}
+    assert values["tax_id"] is None
+
+
+def test_a_conflict_reported_in_two_items_counts_as_one():
+    reported = [("tax_id", ["526-381-904"]), ("tax_id", ["526-318-904"])]
+    _, real = conflicts(registration("REG-007.txt"), reported, tax_id="526-381-904")
+    assert real == {"tax_id": ["526-381-904", "526-318-904"]}
+
+
+ENGLISH, ARABIC = "Al-Rowad Oils & Fats S.A.E.", "شركة الرواد للزيوت والدهون ش.م.م"
+
+
+def test_an_arabic_and_an_english_name_are_no_conflict():
+    text = registration("REG-011.txt")
+    for options in ([ENGLISH, ARABIC], [ARABIC, ENGLISH]):
+        for answer in (ENGLISH, ARABIC, None):  # whatever the model put into the field
+            values, real = conflicts(text, [("legal_name", options)], legal_name=answer)
+            assert real == {}
+            assert values["legal_name"] == ENGLISH
+
+
+def test_two_english_names_beside_an_arabic_one_are_still_a_conflict():
+    text = f"Company: Delta Mills\nالشركة: {ARABIC}\nCompany: Nile Mills"
+    _, real = conflicts(text, [("legal_name", ["Delta Mills", ARABIC, "Nile Mills"])])
+    assert real == {"legal_name": ["Delta Mills", "Nile Mills"]}
+
+
+def test_two_arabic_names_are_still_a_conflict():
+    text = "الاسم: شركة النور\nالاسم: شركة الأمل"
+    _, real = conflicts(text, [("legal_name", ["شركة النور", "شركة الأمل"])])
+    assert real == {"legal_name": ["شركة النور", "شركة الأمل"]}
+
+
+def test_arabic_digits_are_no_reason_to_drop_a_value():
+    text = "Tax ID: 347-215-689\nرقم التسجيل الضريبي: ٣٤٧-٢١٥-٦٩٨"
+    _, real = conflicts(text, [("tax_id", ["347-215-689", "٣٤٧-٢١٥-٦٩٨"])])
+    assert real == {"tax_id": ["347-215-689", "٣٤٧-٢١٥-٦٩٨"]}
+
+
+def test_one_number_in_two_formats_is_no_conflict():
+    text = "Tax ID: 347-215-689, ٣٤٧٢١٥٦٨٩. Mobile: 0100 482 3391 or +201004823391"
+    reported = [
+        ("tax_id", ["347-215-689", "٣٤٧٢١٥٦٨٩"]),
+        ("contact_mobile", ["0100 482 3391", "+201004823391"]),
+    ]
+    values, real = conflicts(text, reported)
+    assert real == {}
+    assert values["tax_id"] == "347-215-689"
+
+
+def test_a_vendor_name_from_the_lookup_is_no_conflict():
+    own, vendor = "Al Amal Plastics Industries", "Al-Amal Plastic Industries S.A.E."
+    values, real = conflicts(registration("REG-013.json"), [("legal_name", [own, vendor])])
+    assert real == {}
+    assert values["legal_name"] == own
+
+
+def test_an_employee_address_is_no_conflict():
+    options = ["omar.zaki@cairococoa.com", "salma.nasr@qamhfoods.com.eg"]
+    values, real = conflicts(registration("REG-015.txt"), [("contact_email", options)])
+    assert real == {}
+    assert values["contact_email"] == options[0]
 
 
 if __name__ == "__main__":
