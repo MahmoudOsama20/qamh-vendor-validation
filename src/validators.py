@@ -76,7 +76,10 @@ ARABIC_LETTER = re.compile(r"[\u0620-\u064A]")  # letters only: ٠-٩ are U+0660
 # Also the longer dashes that mail programs like to put in place of "-".
 SPACES_AND_DASHES = re.compile(r"[\s\-\u2010-\u2015\u2212]")
 
-# The only words we remove from a register number, apart from a label in front of it.
+# The only words we remove from a register number: a label in front of it, and these names.
+REGISTER_LABEL = re.compile(
+    r"^\W*(c\.?\s?r(?![a-z])\.?|commercial\s+register(?![a-z]))", re.IGNORECASE
+)
 REGISTER_WORDS = re.compile(r"\b(" + "|".join(OFFICES) + r"|registry|office)\b", re.IGNORECASE)
 
 
@@ -107,7 +110,7 @@ def clean_tax_id(value: str) -> str:
 def clean_cr_number(value: str) -> str:
     """Remove known words only. Keeping just the digits would turn "45A12" into a valid 4512."""
     number = western_digits(value)
-    number = re.sub(r"^\W*(c\.?\s?r(?![a-z])\.?|commercial\s+register(?![a-z]))", "", number, flags=re.IGNORECASE)
+    number = REGISTER_LABEL.sub("", number)
     number = re.sub(r"^\W*no(?![a-z])", "", number, flags=re.IGNORECASE)
     number = REGISTER_WORDS.sub(" ", number)
     return re.sub(r"\s", "", number.strip(" \t\r\n/-,().:"))
