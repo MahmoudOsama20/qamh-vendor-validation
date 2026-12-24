@@ -1,0 +1,18 @@
+{
+  "key": "b5981ceed5a1dd141dab2594dcfa7756241c67b06fc434a704c28dd36f2c9681",
+  "registration_id": "REG-012",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:08:10+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Nile Star Oils Trading LLC\",\n  \"trade_name\": null,\n  \"tax_id\": \"238-664-105\",\n  \"cr_number\": \"50317\",\n  \"cr_office\": \"Giza\",\n  \"category\": \"raw_materials\",\n  \"products\": \"sunflower oil, soybean oil (tins and bulk)\",\n  \"street_address\": \"26 El Haram St\",\n  \"city\": \"Giza\",\n  \"governorate\": null,\n  \"contact_name\": \"Tamer Fouad\",\n  \"contact_role\": \"General Manager\",\n  \"contact_mobile\": \"0111 640 2957\",\n  \"contact_email\": \"tamer.fouad@nilestaroils.com\",\n  \"bank_name\": \"Cairo Trade Bank\",\n  \"iban\": \"EG61 0037 2592 8464 1043 1257 8923 6\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": [\n    \"Please register us so we can send you our price list.\"\n  ]\n}",
+        "thought_signature": "EqQBCqEBAVjVB3suQgmGkPbpWR-aE_E3z4fsyWaJK_dIEuDUl95Dy5naevFmpspgA7yfZZcmTIlidvpp502uNFoqxr2wSjJUU5iqhOuwCBQh9Shhhs35pmp_hbngGCi-LZraTsRb3ZgAa2eB3fQBCiDPMz4imMDWdY208HQGFbOBAmNtIexV9COmkEtqmD3T0UbUEEjBsmCmSwsH64ZtX5f3X7cxlCE="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

@@ -1,0 +1,26 @@
+{
+  "key": "8268c28dd12cbf3f193d9faef2e5381373dea22b1350be412da9950718cb64b7",
+  "registration_id": "REG-016",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:08:44+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_1213117230760189058",
+          "args": {
+            "tax_id": "126 559 030",
+            "name": "Sinai Salt Company",
+            "iban": "EG140042550713222434067110638"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3sUM3f2RXj02DdF76v-sIaBbH8bq6SttPQI0wQYzd8AP7a-WDBRz7OYLyU9R1VVvyoQ_6LDX1PvM4v4Qm_lq9i3CIVI4hhN5DbtpoRZCJij7-2aWvmzzH5KvJAZjBecBzMIQJvQm5BkrJnmKHUGITjG-mnB8opKE0dgkhNB-n5L917FR0Rg51F-SWl3IG-aSxMmi7KGOOh5VOhCJto="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

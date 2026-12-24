@@ -1,0 +1,26 @@
+{
+  "key": "a27fee5150361769764961f0d2abbe9d7c8c86f5a18b89dc8a42f6aa8378f27a",
+  "registration_id": "REG-020",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:09:27+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_10230488184634792022",
+          "args": {
+            "tax_id": "771-903-5546",
+            "iban": "EG660023336419507091471001411",
+            "name": "Prime Choice Food Additives LLC"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3tqDamxEC-KNdZLJo0RyZayGg60csBpRR7pjK-z9sntLzrJz8j3DRNaw-nUPKaBWY0SR3PhxBC3xks71eqVJ2TC7Igk4vbTGzRz220uOtOTpSWdY7ZGgQYqIhOQj6dpveM4rH9nntidATg3akZUjndBqJn0RU7dnKPD-s8QEzhU-NyE3sZu9YdzcE3UbcUkoriXHSa3gUTA1NQUi7o="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

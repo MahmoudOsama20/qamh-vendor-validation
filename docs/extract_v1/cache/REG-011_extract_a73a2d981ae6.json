@@ -1,0 +1,18 @@
+{
+  "key": "a73a2d981ae650652da983249674fee47963e03ffb360b422f4965c267d0dcb4",
+  "registration_id": "REG-011",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:59+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Al-Rowad Oils & Fats S.A.E.\",\n  \"trade_name\": null,\n  \"tax_id\": \"٣٤٧-٢١٥-٦٨٩\",\n  \"cr_number\": \"22904\",\n  \"cr_office\": \"Sadat City office\",\n  \"category\": \"raw_materials\",\n  \"products\": \"palm olein, bakery shortening, margarine\",\n  \"street_address\": \"3rd Industrial Zone, Sadat City, Monufia\",\n  \"city\": \"Sadat City\",\n  \"governorate\": \"Monufia\",\n  \"contact_name\": \"Kareem Abdel-Latif\",\n  \"contact_role\": \"Sales Manager\",\n  \"contact_mobile\": \"+20 100 917 2286\",\n  \"contact_email\": \"kareem@alrowad-oils.com\",\n  \"bank_name\": \"Misr Heritage Bank\",\n  \"iban\": \"EG210068352398149843860732250\",\n  \"payment_terms\": \"30 يوم\",\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3s98em6tBkHQ7o15_2ftBfy_GE9zmgMaeHCegITCot9x_9Q_BjMoB4XWpgRn4DXn3f80F5QQe1OcNITgnf_Ph7o8sNh5LNN8Bkb68Y80_oQ9b13o0FyqkkicpDUy0G7u-cLKTtC24rI2Gu-iiiKgsqg9WVTr4xP8b1m7cdudvgO_-KS8qDnInKkRV5F6E6alHKw_l_773_qKbAzWQQ="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

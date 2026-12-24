@@ -1,0 +1,38 @@
+{
+  "registration_id": "REG-008",
+  "source_file": "REG-008.txt",
+  "decision": "rejected",
+  "reasons": [
+    "VENDOR_BLOCKED"
+  ],
+  "warnings": [],
+  "matches": [
+    {
+      "rule": "R9c",
+      "vendor_id": "V-10088",
+      "status": "blocked"
+    }
+  ],
+  "supplier": {
+    "legal_name": "Golden Seal Packaging Co.",
+    "trade_name": "GS Pack",
+    "tax_id": "157304826",
+    "cr_number": "39021",
+    "cr_office": "6th of October",
+    "category": "packaging",
+    "products": "folding cartons, shelf-ready trays, self-adhesive labels",
+    "street_address": "2nd Industrial Zone, Plot 118",
+    "city": "6th of October City",
+    "governorate": "Giza",
+    "contact_name": "Waleed Shehata",
+    "contact_role": "Commercial Manager",
+    "contact_mobile": "+201229146052",
+    "contact_email": "sales@gspack-eg.com",
+    "bank_name": "Misr Heritage Bank",
+    "iban": "EG530068687802527651563829579",
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v1",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:07:28+02:00"
+}

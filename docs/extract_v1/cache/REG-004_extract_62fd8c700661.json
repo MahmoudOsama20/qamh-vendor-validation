@@ -1,0 +1,18 @@
+{
+  "key": "62fd8c700661cd633bd395bececba6a360209075d8e39fea026e58f653ca7172",
+  "registration_id": "REG-004",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:06:58+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Delta Flour Mills Co.\",\n  \"trade_name\": null,\n  \"tax_id\": \"204-118-375\",\n  \"cr_number\": \"12907\",\n  \"cr_office\": \"Tanta\",\n  \"category\": \"raw_materials\",\n  \"products\": \"wheat flour 72% and 82% extraction in 50 kg bags\",\n  \"street_address\": null,\n  \"city\": \"Tanta\",\n  \"governorate\": \"Gharbia\",\n  \"contact_name\": \"Hossam Eldin Barakat\",\n  \"contact_role\": \"Key Account Manager\",\n  \"contact_mobile\": \"+20 122 750 4418\",\n  \"contact_email\": \"h.barakat@deltaflour.com.eg\",\n  \"bank_name\": \"Nile Capital Bank\",\n  \"iban\": \"EG42 0023 6226 2036 9974 1282 1722 6\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3tgIFQUd-_eSa0ZTlG7xNthHmwr3LYSRkIoTFJ3tBZR1CoiT1mCglffnr1J3ytUSJEXsdw4yhJzNj2PzuSvgZIBZpmOtK15X2_iGO13JsEn3DX80K53lFm72aiQNjgKefSwnmV9BkK3S_u3tuTLBhAKmRBO5nDR0P7Bz0O75kwiCdItwgIB7YU2wLF-uxwP8MIXdu_PI2oUPKkIx48="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

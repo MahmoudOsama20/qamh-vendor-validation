@@ -1,0 +1,26 @@
+{
+  "key": "76f5e376c87c94c13ada99d846d95f0992ff703550926cc118f56b2834287e74",
+  "registration_id": "REG-003",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:05:38+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_7530264777270120906",
+          "args": {
+            "iban": "EG890037745802566906358338660",
+            "tax_id": "417 362 08",
+            "name": "Misr Sweeteners Trading LLC"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3vVwJudWVL3QP0Am7EPYJCz-_m2EOz0lkIKlX_qfEEvcL4B2kdZr-z0GoklG5KJgVMU-hd-a7CU2gq6-3RWEgUGi-dNvj9jv__zCrFqjjfYb6IsMCobkPVjCIiCkiepyfFvETDlz7Qi1NESYUoAjuj6CYyCmTVQqlnLQwsu8LnpAW9GeWvF2iWBH20naDhTE_ipqQkjlNwB2TGFFyw="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

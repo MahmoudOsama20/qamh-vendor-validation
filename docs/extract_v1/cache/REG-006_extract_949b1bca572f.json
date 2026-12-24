@@ -1,0 +1,18 @@
+{
+  "key": "949b1bca572f4f33c1581bbece3b1e082c724f83e0fe0a329e22fb17a6c9448e",
+  "registration_id": "REG-006",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:20+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Alexandria Flexible Packaging LLC\",\n  \"trade_name\": \"AlexFlex\",\n  \"tax_id\": \"381-547-290\",\n  \"cr_number\": \"73118\",\n  \"cr_office\": \"Alexandria\",\n  \"category\": \"packaging\",\n  \"products\": \"Printed BOPP and PE film rolls for biscuit wrappers and bread bags\",\n  \"street_address\": \"Borg El Arab New Industrial Zone, 3rd Area, Plot 45\",\n  \"city\": \"Borg El Arab\",\n  \"governorate\": \"Alexandria\",\n  \"contact_name\": \"Youssef Hafez\",\n  \"contact_role\": \"Business Development\",\n  \"contact_mobile\": \"01287330461\",\n  \"contact_email\": \"y.hafez@alexflex.com.eg\",\n  \"bank_name\": \"Alexandria Gulf Bank\",\n  \"iban\": \"EG800056010512445833517415481\",\n  \"payment_terms\": \"45 days\",\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3vhQ0HYrDT2WI5xCwII0OJDC9e3aOd3Hlytnt10QlwWWSb-44E-a6yCpt5MLX8n3L_vOwbzu5KqfaKJ3EI7X6jx8ixGwFDttaLh041D-LaBJd4m3e97pRsXuF_QbmkumSXPmy4YBESp3Y3ZXLB2dXW9uq6-tnj0mG3syYxv0HJ9Z2YXAF84DeYtEKIZm6S0cPwvOaBKlCBNVuLM0C8="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

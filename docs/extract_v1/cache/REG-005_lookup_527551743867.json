@@ -1,0 +1,26 @@
+{
+  "key": "5275517438677cc62ae13851dded03d2adeb3585c9fd32af2ffee9066f003411",
+  "registration_id": "REG-005",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:02+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_6589235918025158336",
+          "args": {
+            "tax_id": "463-920-185",
+            "iban": null,
+            "name": "Upper Egypt Starch Company"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3sLWcshw-ULJ0pHvZa_OakWCBW967L0rRt4XoME886wWABWonzCl_zZkV5k8uziCEiARzGHUO52o-v1CEASDjkHspjKtlNTJLZwFph4t4hzNmM9jnpvAUtbdVnMAIKO8GdorXgJsEf4jlo8M7smV1h_GnEAtcD2EEu-v8GpQSiT6WXZjTtFqkjj_nZj3h7OI_hSmEMFq8K57WBsIe0="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

@@ -1,0 +1,26 @@
+{
+  "key": "32c889507a154dbb520f8589ad4e454d98c5ed6a3e9b53ee83a0232baf9e6d54",
+  "registration_id": "REG-007",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:23+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_3833203503823063834",
+          "args": {
+            "iban": "EG050042198742296751902079162",
+            "name": "Fayoum Dairy Ingredients",
+            "tax_id": "526-381-904"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3udjrEZbRhJFDrHEF94wD_DIdStpnXi1H-YyjsLMDjL4S9Wqk73kFXKUSSbRofhUusU7fEX0iNIyBdLN9hkDc1bVrtF9_p_V8mK65kqRnPZp04fYDyXpJFHwsHaPEsdsqaflIV3atSyhFWkSYf3NhRV_vi_G_iuwDsqIdvM1d6hvv9SYP3kikT_9TXjes7eOrTKjJ5pSpZse9PcRD0="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

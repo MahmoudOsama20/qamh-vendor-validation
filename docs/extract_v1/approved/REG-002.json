@@ -1,0 +1,30 @@
+{
+  "registration_id": "REG-002",
+  "source_file": "REG-002.json",
+  "decision": "approved",
+  "reasons": [],
+  "warnings": [],
+  "matches": [],
+  "supplier": {
+    "legal_name": "Sharqia Corrugated Boxes Co.",
+    "trade_name": null,
+    "tax_id": "295817364",
+    "cr_number": "30914",
+    "cr_office": "Zagazig",
+    "category": "packaging",
+    "products": "corrugated cartons, 3 and 5 ply, printed up to 4 colours",
+    "street_address": null,
+    "city": "Zagazig",
+    "governorate": "Sharqia",
+    "contact_name": "Amira Saleh",
+    "contact_role": null,
+    "contact_mobile": "+201224518830",
+    "contact_email": "amira.saleh@sharqiaboxes.com",
+    "bank_name": "Nile Capital Bank",
+    "iban": "EG900023505813695040102201171",
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v1",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:06:48+02:00"
+}

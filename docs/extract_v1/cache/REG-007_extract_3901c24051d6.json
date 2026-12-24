@@ -1,0 +1,18 @@
+{
+  "key": "3901c24051d6d2a865da0f5d51003df205c1546900a3536e5afbf013d4abda79",
+  "registration_id": "REG-007",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:27+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Fayoum Dairy Ingredients\",\n  \"trade_name\": null,\n  \"tax_id\": \"526-381-904\",\n  \"cr_number\": \"40762\",\n  \"cr_office\": \"Fayoum\",\n  \"category\": \"raw_materials\",\n  \"products\": \"skimmed milk powder, full cream milk powder, sweet whey powder (25 kg bags)\",\n  \"street_address\": \"Kom Oshim Industrial Zone\",\n  \"city\": \"Fayoum\",\n  \"governorate\": \"Fayoum\",\n  \"contact_name\": \"Dina Osman\",\n  \"contact_role\": \"Sales Coordinator\",\n  \"contact_mobile\": \"0150 228 9416\",\n  \"contact_email\": \"dina.osman@fayoumdairy.com\",\n  \"bank_name\": \"Suez Union Bank\",\n  \"iban\": \"EG050042198742296751902079162\",\n  \"payment_terms\": null,\n  \"conflicts\": [\n    {\n      \"field\": \"tax_id\",\n      \"values\": [\n        \"526-381-904\",\n        \"526-318-904\"\n      ]\n    }\n  ],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3uCINy4W9-aRBXV5qY9YxuqwE4w7CFKvSHKAYX1OqoCGtPHJWHzmUYuxQPu6RFCbxZjMACNNnmr0lMpaSL_NrbOQ7Y5Adpg7kJvnfqL_W01fXtRc5GlSr_Ry4h0_oKUUvbNRs_zawBZk4D_2HclxN8C-s6qzE7BOHAFrIC8Wc8PuI7zVEEaWmbFZfs3dlFv4W8gQNBzQtwAd69dQUY="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

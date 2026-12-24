@@ -1,0 +1,18 @@
+{
+  "key": "90be24d274b95d9df33d701a23f180cffafca5740685f828316376f491ff3452",
+  "registration_id": "REG-008",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:06:30+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Golden Seal Packaging Co.\",\n  \"trade_name\": \"GS Pack\",\n  \"tax_id\": \"157-304-826\",\n  \"cr_number\": \"39021\",\n  \"cr_office\": \"6th of October\",\n  \"category\": \"packaging\",\n  \"products\": \"folding cartons, shelf-ready trays, self-adhesive labels\",\n  \"street_address\": \"2nd Industrial Zone, Plot 118\",\n  \"city\": \"6th of October City\",\n  \"governorate\": \"Giza\",\n  \"contact_name\": \"Waleed Shehata\",\n  \"contact_role\": \"Commercial Manager\",\n  \"contact_mobile\": \"0122 914 6052\",\n  \"contact_email\": \"sales@gspack-eg.com\",\n  \"bank_name\": \"Misr Heritage Bank\",\n  \"iban\": \"EG530068687802527651563829579\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3s14OKfZcWEzNdH19HwAuZ9joCQBUgIT9dPhFhwsG3BM-180LjqsR32SFP2cZ2GUFJiRoD88f5elMEMv4Tzs9Bhq9efOTDfZM1nHyDGkqcJSklJmvSonFOj-0ozyYjywHvMwkksXHrJ4J-99kH82HUT_yBa85E2Pun5KHWpRIW_aqZmX07WZQiRqvJSSdrdn3hQ0ruAev0m8n0QBL8="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

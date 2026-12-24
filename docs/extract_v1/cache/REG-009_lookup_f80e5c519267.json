@@ -1,0 +1,26 @@
+{
+  "key": "f80e5c519267c8094e1bcb61d767d15a7500b1d047638d2469ba76fd0f67cf2f",
+  "registration_id": "REG-009",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:37+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_10292252483359329753",
+          "args": {
+            "name": "Hassan Brothers for Sesame & Seeds",
+            "tax_id": "649201573",
+            "iban": "EG590042274440093746900287935"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3s5n-aiOfWbRGp3qBVSs9FHWte6cTA1J2HngAFZhklmFK1Xwxg13qbnkcYdLMxFHBPE4szOd8_HGUBrRz91jP0cQRgRwdUVQHSoG1auYCaWQmR8FgwYved0uoE_pxKxFK0tEOAaIBv2ajBX6tc1S9kZIiuIh4M_T-xAoFXyk3X3Mcpm9xRzSaAttpayOlYCgLi_AYJEzZW-j-6q_3Y="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

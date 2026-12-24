@@ -1,0 +1,32 @@
+{
+  "registration_id": "REG-010",
+  "source_file": "REG-010.json",
+  "decision": "rejected",
+  "reasons": [
+    "OUT_OF_SCOPE_CATEGORY"
+  ],
+  "warnings": [],
+  "matches": [],
+  "supplier": {
+    "legal_name": "Crystal Clean Facility Services S.A.E.",
+    "trade_name": null,
+    "tax_id": "512093847",
+    "cr_number": "88412",
+    "cr_office": "Cairo",
+    "category": "other",
+    "products": "Cleaning and hygiene services for factories, pest control",
+    "street_address": null,
+    "city": "Nasr City",
+    "governorate": "Cairo",
+    "contact_name": "Rania Morsy",
+    "contact_role": null,
+    "contact_mobile": "+201093347781",
+    "contact_email": "rania.morsy@crystalclean-eg.com",
+    "bank_name": "Misr Heritage Bank",
+    "iban": "EG750068822207836029010114956",
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v1",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:07:51+02:00"
+}

@@ -1,0 +1,18 @@
+{
+  "key": "7cb4a5d13f088560c7e8dc49f65101ddd195cd304ac2022a97652655c3a68a2a",
+  "registration_id": "REG-014",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:08:28+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"El-Nour Bakery Ingredients\",\n  \"trade_name\": null,\n  \"tax_id\": \"318402557\",\n  \"cr_number\": \"48213\",\n  \"cr_office\": \"10th of Ramadan\",\n  \"category\": \"raw_materials\",\n  \"products\": \"Raw materials - bread improvers and yeast\",\n  \"street_address\": null,\n  \"city\": \"10th of Ramadan City\",\n  \"governorate\": \"Sharqia\",\n  \"contact_name\": \"Mahmoud Fathy\",\n  \"contact_role\": null,\n  \"contact_mobile\": \"+201004823391\",\n  \"contact_email\": \"m.fathy@elnour-ingredients.com\",\n  \"bank_name\": \"Delta Commercial Bank\",\n  \"iban\": \"EG170011026367317787781142803\",\n  \"payment_terms\": null,\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3uTfyKjAZNzRn0X9KhEDMeox6nEHDJ5FiWWSZAWOSEGv7w11FR0BH5yjcyu_xEpw1QgyfeCK1GlRlZSSJ88vrXQB17sPYIeYQXwx8qb2og0-bgEACEHq5wcen56n2K7KmOrBPd5zXgVOa7m0RXVgovDIlFBubGnNkqrCA8T5I0WEoYhHRxksDUVXj38vv2cXx0sQi1EIYaowgjCTxs="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

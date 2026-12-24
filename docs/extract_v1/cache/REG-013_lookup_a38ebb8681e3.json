@@ -1,0 +1,26 @@
+{
+  "key": "a38ebb8681e31233d5d3300dc616419340c65f8cee6ccdf6123c3bb47c0cc0c6",
+  "registration_id": "REG-013",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:08:13+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_10838838799507005847",
+          "args": {
+            "name": "Al Amal Plastics Industries",
+            "tax_id": "571839246",
+            "iban": "EG97 0011 0183 1985 9337 0809 8653 2"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3t_smpOkZ20vP9LyRNSpjteJSqhYjdWDpFzacS1sdN4ij48WOdKxDvrpvw2IZw9eqhlW4zgOWUrCJ_ESp4JxEn_73NSC1oCtivfhAxGqPC7NEt7AHX-NnW5ZM1t6ZkMICsd2PKDVGJNWPQR_YJOG3Go79BegW9ByZhfCBj44xhwhAJa7OpKAzOOuq6Z1PN2XTT8alE1lraXw4aYPbA="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

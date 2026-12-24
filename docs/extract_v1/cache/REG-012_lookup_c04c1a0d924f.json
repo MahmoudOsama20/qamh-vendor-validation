@@ -1,0 +1,26 @@
+{
+  "key": "c04c1a0d924fc5ec9759a0b7cc2a1c96dc5b4086563da9671a5a448e0516d0cd",
+  "registration_id": "REG-012",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:08:04+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_3529567387753321754",
+          "args": {
+            "iban": "EG61 0037 2592 8464 1043 1257 8923 6",
+            "name": "Nile Star Oils Trading LLC",
+            "tax_id": "238-664-105"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3te-4tFj6aYhJFWzQOVPczsvhp54Z6RdMYVGs3eQzku0CvPCXpj66td-K0VVtLzkj_lqVM2zqL1tFurGmTB2hP01k3nc5M5eGhGVTBX0bebU3QxLgFQR5oGSktcZnKxIz-x8gombM9r0rvgyZFwES1XOXEAxJ2Tf84OfALpR0UOkQNxpIGBBD6_lb-oGmoLtgBXeLMfkonw4dIpfDc="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

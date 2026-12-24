@@ -1,0 +1,30 @@
+{
+  "registration_id": "REG-001",
+  "source_file": "REG-001.txt",
+  "decision": "approved",
+  "reasons": [],
+  "warnings": [],
+  "matches": [],
+  "supplier": {
+    "legal_name": "El Nour Bakery Ingredients S.A.E.",
+    "trade_name": "El Nour Ingredients",
+    "tax_id": "318402557",
+    "cr_number": "48213",
+    "cr_office": "10th of Ramadan",
+    "category": "raw_materials",
+    "products": "bread improver (25 kg bags), instant dry yeast (500 g vacuum packs), baking powder",
+    "street_address": "Industrial Zone A3, Plot 17",
+    "city": "10th of Ramadan City",
+    "governorate": "Sharqia",
+    "contact_name": "Mahmoud Fathy",
+    "contact_role": "Sales Manager",
+    "contact_mobile": "+201004823391",
+    "contact_email": "m.fathy@elnour-ingredients.com",
+    "bank_name": "Delta Commercial Bank",
+    "iban": "EG170011026367317787781142803",
+    "payment_terms": "60 days"
+  },
+  "prompt_version": "extract_v1",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:06:41+02:00"
+}

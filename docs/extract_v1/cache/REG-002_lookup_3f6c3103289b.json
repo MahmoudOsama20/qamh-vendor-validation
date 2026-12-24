@@ -1,0 +1,26 @@
+{
+  "key": "3f6c3103289b09820d7be09bb1e320ee94d5d80165077a856d1d5e27129290ba",
+  "registration_id": "REG-002",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:06:42+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_16057274507897677488",
+          "args": {
+            "name": "Sharqia Corrugated Boxes Co.",
+            "iban": "EG900023505813695040102201171",
+            "tax_id": "295817364"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3t1m4xhQma8LzWKLg6cvLP7baSny0Efjzo4fOVJWJVFJ7dLQLJB9Lg-3jZpLpxofYyh_m2G6gyVplzjVF66LeIIOpxBVyTbi8kFCv7FEqyAbAiAl8lPMUf5cID3_naMPqY_JfzKHLumN0ni-zMaV1IB6HQflxLob1K_aA1EJtRwh2vv2Vgyc-bYQKXBcY4Y80CHQt2Gol1IEmLWF-4="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

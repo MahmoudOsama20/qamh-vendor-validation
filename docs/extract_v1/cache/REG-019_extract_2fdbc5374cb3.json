@@ -1,0 +1,18 @@
+{
+  "key": "2fdbc5374cb3df3c8d9c501fe6f12afb2cfe71772e2ff04259930d628ed677b2",
+  "registration_id": "REG-019",
+  "step": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:09:25+02:00",
+  "content": {
+    "parts": [
+      {
+        "text": "{\n  \"legal_name\": \"Nahr El Kheir Semolina Mills S.A.E.\",\n  \"trade_name\": \"Nahr El Kheir Semolina Mills\",\n  \"tax_id\": \"391 846 270\",\n  \"cr_number\": \"15589\",\n  \"cr_office\": \"Kafr El Sheikh\",\n  \"category\": \"raw_materials\",\n  \"products\": \"Durum semolina, coarse and fine (25 kg and 50 kg bags), Wheat flour 72% extraction for pasta and pastries, Whole wheat flour, Wheat bran for animal feed\",\n  \"street_address\": \"Metoubes Road, km 4\",\n  \"city\": \"Kafr El Sheikh\",\n  \"governorate\": \"Kafr El Sheikh Governorate\",\n  \"contact_name\": \"Eng. Hesham Sabry\",\n  \"contact_role\": \"Commercial Director\",\n  \"contact_mobile\": \"0122 846 1037\",\n  \"contact_email\": \"hesham.sabry@nahrelkheir-mills.com\",\n  \"bank_name\": \"Alexandria Gulf Bank\",\n  \"iban\": \"EG97 0056 9004 7036 5755 9592 4695 4\",\n  \"payment_terms\": \"45 days\",\n  \"conflicts\": [],\n  \"suspicious_instructions\": []\n}",
+        "thought_signature": "EqQBCqEBAVjVB3tufa9eEUEG0l7cca1qX_RpN_gYLpJ5nAhO399KWH1xPxO5p0URWU6mQW9lWasmj0o_gs_hauRMd47fXDSMI1HN-DckusLqCvzfxMh8ejKx-4hddZlARRt3BoEqs0JkT1ZjSFOI-2hxgk_xqd3BoCNt-N6vUVB4OXfIUVqvkjF6DHjQgfcQsyhVfg4M-7eJLoGNNYqCynVde6JeeoY="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

@@ -1,0 +1,26 @@
+{
+  "key": "fb8e74ba29ec9e1a23d36571080f73070bb55deb0dc0a315aa9abcbb7e5e41f7",
+  "registration_id": "REG-011",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:07:53+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_9528023038435532145",
+          "args": {
+            "name": "Al-Rowad Oils & Fats S.A.E.",
+            "iban": "EG210068352398149843860732250",
+            "tax_id": "٣٤٧-٢١٥-٦٨٩"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3swBZbAzLl2-sS-Og9VDSVosxGXNnkTb9K3ze62vql0-mwpppg6eYsoopcOt-iw4oDEPY09-Z8ZXb0HDS5OABTYDmuQnCy-NzljiM5_JHl0s4k7-KOQ7Pue_trLGo4nPpqIMpQsJqW73nbPFq2od-KHlfXCOyJtU2Wui9mR_ZfhioIhJDYnqZFk6JIROwSQTjqLnpd-jct0gbs8CJg="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

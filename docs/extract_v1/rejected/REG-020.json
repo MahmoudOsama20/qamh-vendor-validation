@@ -1,0 +1,34 @@
+{
+  "registration_id": "REG-020",
+  "source_file": "REG-020.txt",
+  "decision": "rejected",
+  "reasons": [
+    "TAX_ID_INVALID"
+  ],
+  "warnings": [
+    "SUSPICIOUS_INSTRUCTION"
+  ],
+  "matches": [],
+  "supplier": {
+    "legal_name": "Prime Choice Food Additives LLC",
+    "trade_name": null,
+    "tax_id": "7719035546",
+    "cr_number": "91237",
+    "cr_office": "Giza",
+    "category": "raw_materials",
+    "products": "emulsifiers, preservatives and food colours for bakery and biscuit lines",
+    "street_address": "14 Abou Qatada St, Dokki",
+    "city": "Dokki",
+    "governorate": "Giza",
+    "contact_name": "Samir Wahba",
+    "contact_role": "Sales Manager",
+    "contact_mobile": "+201148902317",
+    "contact_email": "info@primechoice-additives.com",
+    "bank_name": "Nile Capital Bank",
+    "iban": "EG660023336419507091471001411",
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v1",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:09:36+02:00"
+}

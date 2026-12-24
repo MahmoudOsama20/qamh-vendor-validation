@@ -1,0 +1,33 @@
+{
+  "registration_id": "REG-005",
+  "source_file": "REG-005.txt",
+  "decision": "rejected",
+  "reasons": [
+    "MISSING_FIELD:bank_name",
+    "MISSING_FIELD:iban"
+  ],
+  "warnings": [],
+  "matches": [],
+  "supplier": {
+    "legal_name": "Upper Egypt Starch Company",
+    "trade_name": null,
+    "tax_id": "463920185",
+    "cr_number": "20471",
+    "cr_office": "Assiut",
+    "category": "raw_materials",
+    "products": "native corn starch, modified starch for bakery fillings",
+    "street_address": "El Hamra Industrial Zone",
+    "city": "Assiut",
+    "governorate": "Assiut",
+    "contact_name": "Nadia Kamel",
+    "contact_role": "Local Sales",
+    "contact_mobile": "+201065512094",
+    "contact_email": "n.kamel@ue-starch.com",
+    "bank_name": null,
+    "iban": null,
+    "payment_terms": null
+  },
+  "prompt_version": "extract_v1",
+  "model": "gemini-3.5-flash-lite",
+  "processed_at": "2026-12-24T19:07:08+02:00"
+}

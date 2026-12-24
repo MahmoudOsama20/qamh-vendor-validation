@@ -1,0 +1,26 @@
+{
+  "key": "6c004250a13101708dbc6733854e211683db149afc1e6d352f63f1f33cb62621",
+  "registration_id": "REG-008",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:06:02+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_9329700127897599987",
+          "args": {
+            "name": "Golden Seal Packaging Co.",
+            "iban": "EG530068687802527651563829579",
+            "tax_id": "157-304-826"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3tUOaZJ9fJS-gLsGmi64v3Rf2vbMtRd381yoHY-co3XAeKbTHg8Wm3U7s9b54nrn1Vi-jz1g58E4HGbbrbIB3pwdR-ykv00V0Ejfk7O_lVA0a89mY2kxA0ZzIIEzZFMvyITetz9O2WXRXzVomZtCHMPyMf_Q3YdA6Rs2y4aeM-0zKpUZsy7OD0urHyficc1KLUAYja9GRtFPnaHK6k="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}

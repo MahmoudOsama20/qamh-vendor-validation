@@ -1,0 +1,26 @@
+{
+  "key": "5cdcdd532dd4664ca705b4bbf77f1dd4889d7ab0b9dd7ed5b3fa011ade82c4a8",
+  "registration_id": "REG-015",
+  "step": "lookup",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "extract_v1",
+  "saved_at": "2026-12-24T19:08:34+02:00",
+  "content": {
+    "parts": [
+      {
+        "function_call": {
+          "id": "call_7326397062160574810",
+          "args": {
+            "tax_id": "683-015-427",
+            "name": "Cairo Cocoa Trading S.A.E.",
+            "iban": "EG81 0023 8773 5117 5270 2983 2548 1"
+          },
+          "name": "lookup_vendor"
+        },
+        "thought_signature": "EqQBCqEBAVjVB3v0VmQ9f3Sg7dS-rTPqjAsLK0i6QhRInCGlOxLjXczPG-Jdj3p3FjQJbozyhay5C7PUb5GlmPtZMTKKS4ttNbPhfGluiG8tHkCKTEUcXte7HaoJ3GqPSnj280GogL8XoVDGCBh6saqxgTMOrykD5bkQSUUee8nKffKD9s6LRffPpkBUvj7vea_qYISeki23gkazOLzwlOJAnpfzF2U="
+      }
+    ],
+    "role": "model"
+  },
+  "failed_answers": []
+}
